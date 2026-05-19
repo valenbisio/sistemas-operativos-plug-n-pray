@@ -45,7 +45,7 @@ typedef struct {
     char* recurso_esperando; // mutex o IO
 } t_pcb;
 
-t_pcb* crear_pcb(int pid);
+t_pcb* crear_pcb(int pid, uint32_t prioridad);
 
 char* estado_a_string(t_estado e);
 

@@ -1,11 +1,11 @@
 #include "kernel_pcb.h"
 #include <stdlib.h>
 
-t_pcb* crear_pcb(int pid) {
+t_pcb* crear_pcb(int pid, uint32_t prioridad) {
     t_pcb* pcb = malloc(sizeof(t_pcb));
     pcb->pid = pid;
-    pcb->prioridad = 0;
-    pcb->prioridad_actual = 0;
+    pcb->prioridad = prioridad;
+    pcb->prioridad_actual = prioridad;
     pcb->estado = NEW;
     pcb->program_counter = 0;
     pcb->tiempo_ejecutado = 0;

@@ -21,7 +21,11 @@ extern pthread_mutex_t mutex_lista_global;
 
 // --- COLAS DE ESTADOS ---
 extern t_queue* cola_new;
-extern t_queue* cola_ready;
+
+extern t_queue** colas_ready;
+extern int cantidad_colas;
+extern char** algoritmos_por_cola;
+
 extern t_queue* cola_exit;
 extern t_queue* cola_block;
 

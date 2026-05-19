@@ -41,19 +41,22 @@ void* hilo_planificador(void* arg);
 
 // cambios de estado
 void pasar_a_ready(t_pcb* pcb);
+void chequear_desalojo_por_prioridad(t_pcb* pcb_nuevo);
+
 void loguear_cola_ready();
 
 void pasar_a_exec(t_pcb* pcb);// t_cpu* cpu);
 void pasar_a_block(t_pcb* pcb);
 void pasar_a_exit(t_pcb* pcb);
 
+void  crear_cola_ready();
+
 // PROCESOS
 void iniciar_nuevo_proceso(char* path_instrucciones, uint32_t prioridad);
 void solicitar_creacion_en_memoria(uint32_t pid, char* path_instrucciones);
 void planificador_finalizar_proceso(t_contexto* ctx, int socket_cpu, t_motivo_exit motivo);
 void planificador_desalojar_proceso(t_contexto* ctx);
-//void planificador_bloquear_proceso(t_contexto* ctx, int tiempo_bloqueo, int socket_cpu);
-//void planificador_desbloquear_proceso(int pid);
+
 
 //PLANIFICADORES
 void* hilo_planificador_corto_plazo(void* arg);

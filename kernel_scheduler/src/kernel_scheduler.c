@@ -7,9 +7,12 @@ extern int fd_cpu;
 extern int fd_kernel_memory;
 
 t_queue* cola_new;
-t_queue* cola_ready;
+t_queue** colas_ready;
 t_queue* cola_exit;
 t_queue* cola_block;
+
+int cantidad_colas;
+char** algoritmos_por_cola;
 
 pthread_mutex_t mutex_cola_new;
 pthread_mutex_t mutex_cola_ready;
@@ -152,6 +155,11 @@ void* atender_cliente_scheduler(void* arg)
                 planificador_desalojar_proceso(ctx);
                 break;
             }
+            case DESALOJO_PRIORIDAD: {
+                t_contexto* ctx = recibir_contexto(socket);
+                planificador_desalojar_proceso(ctx);  // misma lógica de reencolar
+                break;
+            }
             case OP_IO_SLEEP:   handle_io_sleep(socket);              break;
             case OP_IO_STDIN:   handle_io_stdin(socket);              break;
             case OP_IO_STDOUT:  handle_io_stdout(socket);             break;
@@ -281,7 +289,11 @@ void destruir_interfaz_io(void* elemento) {
 
 void terminar_kernel() {
     queue_destroy_and_destroy_elements(cola_new, free); 
-    queue_destroy_and_destroy_elements(cola_ready, free);
+    for(int i = 0; i < cantidad_colas; i++) {
+    queue_destroy_and_destroy_elements(colas_ready[i], free);
+    }
+    free(colas_ready);
+    free(algoritmos_por_cola);
     queue_destroy_and_destroy_elements(cola_exit, free);
 
     pthread_mutex_destroy(&mutex_cola_new);
